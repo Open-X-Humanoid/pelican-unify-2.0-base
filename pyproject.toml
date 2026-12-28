@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pelican-unify-base"
+version = "2.0.0"
+description = "Pelican-Unify 2.0 Base: Open-Source Video Foundation Models for Embodied Intelligence"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "transformers==5.8.0",
+    "diffusers==0.39.0",
+    "accelerate>=1.8",
+    "numpy>=1.26",
+    "Pillow>=10",
+    "PyYAML>=6",
+    "safetensors>=0.5",
+    "imageio-ffmpeg>=0.6",
+]
+
+[project.optional-dependencies]
+flash = ["flash-attn"]
+fast-2b = ["causal-conv1d", "fla-core"]
+
+[project.scripts]
+pelican-unify = "pelican_unify.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Open-X-Humanoid/pelican-unify-2.0-base"
+Repository = "https://github.com/Open-X-Humanoid/pelican-unify-2.0-base"
+
+[tool.setuptools.packages.find]
+include = ["pelican_unify*"]
+
+[tool.setuptools.package-data]
+pelican_unify = ["configs/*.yaml", "encoders/*.json"]

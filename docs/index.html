@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Pelican-Unify 2.0 Base · X-Humanoid</title>
+  <meta name="description" content="Pelican-Unify 2.0 Base generates videos of robotic manipulation from a first frame and an instruction. Explore the model, training data, and benchmark results.">
+  <meta property="og:title" content="Pelican-Unify 2.0 Base · Open-Source Video Foundation Models for Embodied Intelligence">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/x-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/x-humanoid.png">
+  <link rel="preload" href="assets/coffee-start.webp?v=2eec0de957" as="image">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/benchmarks.css">
+  <script defer src="assets/rbench.js"></script>
+  <script defer src="assets/benchmark-data.js"></script>
+  <script defer src="assets/benchmarks.js"></script>
+  <link rel="stylesheet" href="assets/report.css">
+  <script defer src="assets/report.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <script src="assets/icons.js"></script>
+  <a href="#demos" class="skip" data-zh="跳到视频示例">Skip to video examples</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview"><img width="42" height="42" src="assets/x-humanoid.png" alt="X-Humanoid">Pelican-Unify 2.0 Base</a>
+      <nav aria-label="Sections" data-label="页面导航" id="navigation">
+        <a href="#overview" data-zh="概览" aria-current="location">Overview</a>
+        <a href="#method" data-zh="方法原理">Method</a>
+        <a href="#training" data-zh="训练">Training</a>
+        <a href="#demos" data-zh="案例">Gallery</a>
+        <a href="#benchmarks" data-zh="评测">Benchmarks</a>
+        <a href="#resources" data-zh="资源">Resources</a>
+      </nav>
+      <div class="utilities">
+        <button type="button" class="lang"><svg class="icon" aria-hidden="true"><use href="#i-Globe"></use></svg><span lang="zh-CN">中文</span></button>
+        <span class="vline"></span>
+        <a class="github" href="https://github.com/Open-X-Humanoid/pelican-unify-2.0-base" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-Github"></use></svg><span>GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-ArrowUpRight"></use></svg></a>
+        <button type="button" class="nav-toggle" aria-label="Menu" data-label="菜单" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#i-Menu"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-X"></use></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="overview" aria-labelledby="project">
+      <div class="scene">
+        <div class="wrap hero-grid">
+          <div class="introduction">
+            <div class="eyebrow">X-Humanoid</div>
+            <h1 id="project">Pelican-Unify <em>2.0 Base</em></h1>
+            <p class="tagline"><span data-zh="面向具身智能的开源">Open-Source Video Foundation</span><br><span data-zh="视频基础模型">Models for Embodied Intelligence</span></p>
+            <p class="summary" data-zh="给定首帧和一条指令，模型生成机器人与场景中物体交互的视频。">Given a first frame and an instruction, the model generates a video of a robot interacting with its surroundings.</p>
+            <div class="actions">
+              <a class="button primary" href="#demos"><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg><span data-zh="查看案例">View demos</span></a>
+              <a class="button secondary" href="#method"><svg class="icon" aria-hidden="true"><use href="#i-Layers"></use></svg><span data-zh="模型方法">Method</span></a>
+            </div>
+          </div>
+          <figure class="concept" aria-label="TienKung 3.0 pour-over simulation" data-label="天工 3.0 手冲咖啡仿真">
+            <div class="art">
+              <video data-coffee muted playsinline loop preload="none" poster="assets/coffee-start.webp?v=2eec0de957" src="media/coffee-sequence.mp4?v=317d484bfb" width="880" height="670" aria-hidden="true"></video>
+              <span class="coffee-focus" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-tool></span></span>
+              <button class="art-open" type="button" data-coffee-expand aria-haspopup="dialog" aria-label="Enlarge the coffee simulation" data-label="放大查看手冲仿真" tabindex="-1"></button>
+            </div>
+            <figcaption>
+              <div class="transport">
+                <div class="task-controls" role="group" aria-label="Coffee steps" data-label="手冲步骤" aria-describedby="step-help">
+                  <button type="button" data-step="0" aria-pressed="true">
+                    <span data-zh="量粉">Dose</span>
+                    <svg class="step-meter" aria-hidden="true"><path class="track"/><path class="elapsed" pathLength="100"/></svg>
+                  </button>
+                  <button type="button" data-step="1" aria-pressed="false">
+                    <span data-zh="注水">Brew</span>
+                    <svg class="step-meter" aria-hidden="true"><path class="track"/><path class="elapsed" pathLength="100"/></svg>
+                  </button>
+                  <button type="button" data-step="2" aria-pressed="false">
+                    <span data-zh="分杯">Serve</span>
+                    <svg class="step-meter" aria-hidden="true"><path class="track"/><path class="elapsed" pathLength="100"/></svg>
+                  </button>
+                </div>
+              </div>
+              <button class="concept-note" type="button" data-coffee-expand aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg><span data-zh="放大">Expand</span></button>
+            </figcaption>
+            <span class="sim-label" data-zh="手冲咖啡 · 天工 3.0 仿真">Pour-over coffee · TienKung 3.0 simulation</span>
+          </figure>
+        </div>
+      </div>
+      <span id="step-help" class="sr-only" data-zh="选择步骤即可跳转，点击当前步骤可暂停或继续。也可使用左右方向键。">Select a step to jump to it, or the current step to pause or resume. Use the arrow keys to switch steps.</span>
+      <div class="wrap stat-band" role="group" aria-label="Benchmark highlights" data-label="评测成绩摘要">
+        <div class="stat">
+          <span class="stat-label">
+            <svg class="icon" aria-hidden="true"><use href="#i-Trophy"></use></svg><a class="stat-link" href="#rbench" data-board="rbench" aria-label="RBench leaderboard" data-label="RBench 总榜">RBench</a>
+            <span class="metric-help">
+              <button type="button" class="metric-trigger" aria-label="RBench evaluation source" data-label="RBench 评测来源" aria-expanded="false" aria-controls="score-rbench" aria-describedby="score-rbench"><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></svg></button>
+              <span role="tooltip" class="stat-info" id="score-rbench" hidden data-zh="官方评测">Official evaluation</span>
+            </span>
+          </span>
+          <span class="stat-value">0.788 <span class="rank" role="img" aria-label="First on the official Qwen leaderboard" data-label="Qwen 官方榜单第一名">#1</span></span>
+          <span class="stat-caption" data-zh="Qwen 均分">Qwen average</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">
+            <svg class="icon" aria-hidden="true"><use href="#i-ScanLine"></use></svg><a class="stat-link" href="#ezs" data-board="ezs" aria-label="EZS-Bench rankings" data-label="EZS-Bench 排名">EZS-Bench</a>
+            <span class="metric-help">
+              <button type="button" class="metric-trigger" aria-label="EZS-Bench evaluation source" data-label="EZS-Bench 评测来源" aria-expanded="false" aria-controls="score-ezs" aria-describedby="score-ezs"><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></svg></button>
+              <span role="tooltip" class="stat-info" id="score-ezs" hidden data-zh="自测">Self-evaluation</span>
+            </span>
+          </span>
+          <span class="stat-value">82.03 <span class="rank" role="img" aria-label="First in the team’s comparison" data-label="项目自测对照第一名" aria-describedby="score-ezs">#1</span></span>
+          <span class="stat-caption" data-zh="跨域与质量均分">Mean score</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">
+            <svg class="icon" aria-hidden="true"><use href="#i-Orbit"></use></svg><a class="stat-link" href="#worldphy" data-board="worldphy" aria-label="WorldPhy rankings" data-label="WorldPhy 排名">WorldPhy</a>
+            <span class="metric-help">
+              <button type="button" class="metric-trigger" aria-label="WorldPhy evaluation source" data-label="WorldPhy 评测来源" aria-expanded="false" aria-controls="score-worldphy" aria-describedby="score-worldphy"><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></svg></button>
+              <span role="tooltip" class="stat-info" id="score-worldphy" hidden data-zh="自测">Self-evaluation</span>
+            </span>
+          </span>
+          <span class="stat-value">83.89<span class="percent">%</span> <span class="rank" role="img" aria-label="First in the team’s comparison" data-label="项目自测对照第一名" aria-describedby="score-worldphy">#1</span></span>
+          <span class="stat-caption" data-zh="严格通过率">Strict pass rate</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">
+            <svg class="icon" aria-hidden="true"><use href="#i-Box"></use></svg><a class="stat-link" href="#pai" data-board="pai" aria-label="PAI-Bench-G rankings" data-label="PAI-Bench-G 排名">PAI-Bench-G</a>
+            <span class="metric-help">
+              <button type="button" class="metric-trigger" aria-label="PAI-Bench-G evaluation source" data-label="PAI-Bench-G 评测来源" aria-expanded="false" aria-controls="score-pai" aria-describedby="score-pai"><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></svg></button>
+              <span role="tooltip" class="stat-info" id="score-pai" hidden data-zh="自测">Self-evaluation</span>
+            </span>
+          </span>
+          <span class="stat-value">85.04 <span class="rank" role="img" aria-label="First in the team’s comparison" data-label="项目自测对照第一名" aria-describedby="score-pai">#1</span></span>
+          <span class="stat-caption" data-zh="I2V 得分">I2V score</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="section tinted" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 id="method-title" data-zh="模型架构">Model Architecture</h2>
+          <button type="button" class="view-fig" data-figure="2" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="完整架构图">Full architecture</span></button>
+        </div>
+        <p class="lead" data-zh="共享的多模态扩散 Transformer（MMDiT）支持文生图、文生视频与图生视频。">A shared multimodal diffusion transformer (MMDiT) supports text-to-image, text-to-video, and image-to-video generation.</p>
+        <div class="architecture" data-phase="0">
+          <div class="method-grid">
+            <div class="flow">
+              <div class="instruction"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-zh="把盘子里的柠檬移到碗里。">Move the lemon from the plate into the bowl.</span></div>
+              <svg class="signal" viewBox="0 0 644 304" role="img" aria-label="The instruction and first frame pass through two encoders. A shared MMDiT refines noisy video latents, which the VAE decodes into a video." data-label="指令和首帧经过两路编码。共享的 MMDiT 逐步更新带噪视频潜变量，再由 VAE 解码成视频。">
+                <defs>
+                  <marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0 0L7 3.5 0 7Z" fill="#6e89b7"/>
+                  </marker>
+                  <clipPath id="flow-crop"><rect x="13" y="88" width="136" height="78" rx="6"/></clipPath>
+                  <g id="token-strip"><rect width="9" height="17" rx="2"/><rect x="13" width="9" height="17" rx="2"/><rect x="26" width="9" height="17" rx="2"/><rect x="39" width="9" height="17" rx="2"/><rect x="52" width="9" height="17" rx="2"/></g>
+                  <pattern id="noise-pixels" width="42" height="21" patternUnits="userSpaceOnUse">
+                    <path fill="#b7a7ea" d="M0 0h42v21H0Z"/>
+                    <path fill="#7958c5" d="M0 0h7v7H0ZM7 7h7v7H7ZM14 0h14v7H14ZM28 14h7v7h-7ZM35 7h7v7h-7Z"/>
+                    <path fill="#e4d8fa" d="M7 0h7v7H7ZM0 14h7v7H0ZM21 7h7v7h-7ZM35 14h7v7h-7Z"/>
+                  </pattern>
+                </defs>
+                <g class="links">
+                  <path class="signal-out" d="M620 282H654Q664 282 664 272V159Q664 149 674 149H689"/>
+                  <path d="M157 39H199"/><path d="M157 141H199"/><path d="M177 141V61Q177 55 183 55H199"/>
+                  <circle cx="177" cy="141" r="3" fill="#6582ae" stroke="none"/>
+                  <path d="M376 39H413"/><path d="M376 141H384Q390 141 390 135V90Q390 84 396 84H413"/>
+                  <path d="M157 267H397Q403 267 403 261V134Q403 128 409 128H413"/>
+                  <path d="M522 194V211"/><path d="M522 249V263"/>
+                  <path d="M620 230H630Q637 230 637 223V135Q637 128 630 128H622" stroke-dasharray="4 4"/>
+                </g>
+                <g class="flow-part" data-node="0">
+                  <rect class="node sky" x="5" y="10" width="152" height="58" rx="10"/>
+                  <text class="blue-type" x="81" y="45" data-zh="指令">Instruction</text>
+                  <rect class="node mint" x="5" y="80" width="152" height="122" rx="10"/>
+                  <image href="media/lemon-after.webp" x="13" y="88" width="136" height="78" clip-path="url(#flow-crop)"/>
+                  <text class="green-type" x="81" y="189" data-zh="首帧">First frame</text>
+                  <rect class="node violet" x="5" y="218" width="152" height="77" rx="10"/>
+                  <rect x="19" y="230" width="124" height="25" rx="4" fill="url(#noise-pixels)"/>
+                  <text class="purple-type" x="81" y="280" data-zh="潜空间噪声">Latent noise</text>
+                </g>
+                <g class="flow-part" data-node="1">
+                  <rect class="node sky" x="201" y="10" width="175" height="58" rx="10"/>
+                  <text class="blue-type" x="288" y="33" data-zh="视觉语言">Vision–language</text>
+                  <text class="blue-type" x="288" y="55" data-zh="编码器">encoder</text>
+                  <rect class="node mint" x="201" y="112" width="175" height="58" rx="10"/>
+                  <text class="green-type" x="288" y="135" data-zh="视频 VAE">Video VAE</text>
+                  <text class="green-type" x="288" y="157" data-zh="编码器">encoder</text>
+                </g>
+                <g class="flow-part" data-node="2">
+                  <rect class="node backing" x="415" y="6" width="205" height="188" rx="11"/>
+                  <rect class="sky" x="425" y="21" width="185" height="36" rx="6"/>
+                  <rect class="mint" x="425" y="66" width="185" height="36" rx="6"/>
+                  <rect class="violet" x="425" y="110" width="185" height="36" rx="6"/>
+                  <g class="features">
+                    <text class="blue-type" x="434" y="45" data-zh="上下文">Context</text><use href="#token-strip" x="540" y="31" fill="#3577ba"/>
+                    <text class="green-type" x="434" y="90" data-zh="固定首帧">Fixed frame</text><use href="#token-strip" x="540" y="76" fill="#16897d"/>
+                    <text class="purple-type" x="434" y="134" data-zh="带噪潜变量">Noisy latents</text><use href="#token-strip" x="540" y="120" fill="#8465c5"/>
+                  </g>
+                  <rect class="backbone" x="425" y="154" width="185" height="32" rx="6"/>
+                  <text fill="#fff" x="517" y="176" data-zh="共享 MMDiT">Shared MMDiT</text>
+                  <rect class="node violet" x="415" y="213" width="205" height="36" rx="8"/>
+                  <text class="purple-type" x="517" y="237" data-zh="流采样器">Flow sampler</text>
+                  <rect class="node mint" x="415" y="265" width="205" height="34" rx="8"/>
+                  <text class="green-type" x="517" y="288" data-zh="VAE 解码器">VAE decoder</text>
+                </g>
+              </svg>
+            </div>
+            <div class="output-space">
+              <div class="walkthrough">
+                <div class="video-heading"><strong data-zh="生成视频">Generated video</strong><button class="expand" type="button" aria-label="Expand video" data-label="放大视频" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                <video muted loop playsinline preload="none" width="848" height="480" src="media/lemon-after.mp4" poster="media/lemon-after.webp" aria-label="A robot moves the lemon from the plate into the bowl, leaving the plate in place" data-label="机器人把柠檬从盘子里移到碗里，盘子留在原处"></video>
+                <div class="trackbar"><button type="button" class="toggle" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></button><input type="range" aria-label="Seek through generated video" data-label="调整生成视频进度" min="0" max="8.05" value="0" step="0.01"><output>0:00 / 0:08</output></div>
+              </div>
+            </div>
+          </div>
+          <div class="step-guide" role="group" aria-label="Generation process" data-label="生成流程">
+            <button type="button" data-stage="0" aria-pressed="true">
+              <strong><span class="idx">01</span><span data-zh="输入">Input</span><svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></strong>
+              <span class="stage-text" data-zh="首帧中，柠檬放在盘子里。指令要求把它移到碗里。">The first frame shows a lemon on a plate. The instruction tells the robot where to move it.</span>
+            </button>
+            <button type="button" data-stage="1" aria-pressed="false">
+              <strong><span class="idx">02</span><span data-zh="联合编码">Joint Encoding</span><svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg></strong>
+              <span class="stage-text" data-zh="视觉语言编码器理解图像与指令，视频 VAE 保留物体外观与空间布局。">The vision–language encoder links the instruction to the scene. The video VAE preserves its layout.</span>
+            </button>
+            <button type="button" data-stage="2" aria-pressed="false">
+              <strong><span class="idx">03</span><span data-zh="视频生成">Video Generation</span></strong>
+              <span class="stage-text" data-zh="共享的 MMDiT 与流采样器逐步更新视频潜变量，VAE 将其解码为连续画面。">The MMDiT and flow sampler refine the video latents. The VAE decodes them into frames.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="training" aria-labelledby="training-title">
+      <div class="head-row">
+        <h2 id="training-title" data-zh="数据与训练">Data &amp; Training</h2>
+        <div class="tools"><button type="button" class="view-fig" data-figure="3" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="数据样例">Dataset samples</span></button><button type="button" class="view-fig" data-figure="4" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="数据筛选">Data curation</span></button></div>
+      </div>
+      <p class="lead"><span data-zh="预训练语料包含约">The pretraining corpus spans approximately</span> <strong><span data-zh="50 万小时">500,000 hours</span></strong><span data-zh="视频，涵盖四类场景。"> of video across four domains.</span></p>
+      <div class="data-strip">
+        <figure>
+          <button type="button" class="sample" aria-label="Play general videos" data-en="General videos" data-cn="通用视频">
+            <video muted loop playsinline preload="none" poster="media/general.webp" src="media/general.mp4"></video><span><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></span>
+          </button>
+          <figcaption><strong data-zh="通用视频">General videos</strong><span>Panda-70M</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="sample" aria-label="Play egocentric videos" data-en="Egocentric videos" data-cn="第一视角视频">
+            <video muted loop playsinline preload="none" poster="media/egocentric.webp" src="media/egocentric.mp4"></video><span><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></span>
+          </button>
+          <figcaption><strong data-zh="第一视角视频">Egocentric videos</strong><span>EgoDex</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="sample" aria-label="Play simulation" data-en="Simulation" data-cn="仿真操作">
+            <video muted loop playsinline preload="none" poster="media/simulation.webp" src="media/simulation.mp4"></video><span><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></span>
+          </button>
+          <figcaption><strong data-zh="仿真操作">Simulation</strong><span>InternData-A1</span></figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="sample" aria-label="Play real robots" data-en="Real robots" data-cn="真实机器人">
+            <video muted loop playsinline preload="none" poster="media/robot.webp" src="media/robot.mp4"></video><span><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></span>
+          </button>
+          <figcaption><strong data-zh="真实机器人">Real robots</strong><span>TienKung Pro2</span></figcaption>
+        </figure>
+      </div>
+      <div class="head-row curriculum"><h3 data-zh="训练流程">Training Pipeline</h3><button type="button" class="view-fig" data-figure="5" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="训练流程图">Training diagram</span></button></div>
+      <ol class="stages">
+        <li><h4 data-zh="渐进式预训练">Progressive pretraining</h4><p data-zh="第 1 至 4 阶段从文生图、文生视频逐步引入图生视频，图生视频的采样占比从 30% 提升至 70%。">Stages 1–4 begin with text-to-image and text-to-video tasks, then increase the share of image-to-video examples from 30% to 70%.</p></li>
+        <li><h4 data-zh="具身预训练">Embodied pretraining</h4><p data-zh="第 5 阶段同步使用主视角和腕部视角，兼顾场景布局和夹爪接触物体时的细节。">In Stage 5, synchronized main and wrist cameras capture the scene layout and how the gripper touches each object.</p></li>
+        <li><h4 data-zh="后训练">Post-training</h4><p data-zh="第 6 阶段先进行监督微调和检查点加权平均，再进行强化学习。">Stage 6 starts with supervised fine-tuning and weighted checkpoint averaging, then uses reinforcement learning.</p></li>
+      </ol>
+    </section>
+    <section id="demos" class="section tinted" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h2 id="demo-title" data-zh="视频生成案例">Video Generation</h2>
+        <div class="case-tabs" role="tablist" aria-label="Video examples" data-label="生成案例">
+          <button type="button" role="tab" id="case-lemon" aria-controls="lemon" aria-selected="true" tabindex="0">
+            <span class="case-thumb"><img alt="" loading="lazy" width="64" height="42" src="media/lemon-after.webp"></span>
+            <span class="case-label"><strong class="case-skill" data-zh="场景稳定性">Scene stability</strong><span class="case-task" data-zh="移动柠檬">Move the lemon</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"></use></svg>
+          </button>
+          <button type="button" role="tab" id="case-package" aria-controls="package" aria-selected="false" tabindex="-1">
+            <span class="case-thumb"><img alt="" loading="lazy" width="64" height="42" src="media/package-after.webp"></span>
+            <span class="case-label"><strong class="case-skill" data-zh="按颜色定位">Color matching</strong><span class="case-task" data-zh="提起包装袋">Lift a package</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"></use></svg>
+          </button>
+          <button type="button" role="tab" id="case-muffin" aria-controls="muffin" aria-selected="false" tabindex="-1">
+            <span class="case-thumb"><img alt="" loading="lazy" width="64" height="42" src="media/muffin-pgt-96.webp"></span>
+            <span class="case-label"><strong class="case-skill" data-zh="相似物体辨别">Object selection</strong><span class="case-task" data-zh="选取松饼">Pick a muffin</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"></use></svg>
+          </button>
+          <button type="button" role="tab" id="case-jacket" aria-controls="jacket" aria-selected="false" tabindex="-1">
+            <span class="case-thumb"><img alt="" loading="lazy" width="64" height="42" src="media/figure-6.webp"></span>
+            <span class="case-label"><strong class="case-skill" data-zh="动作顺序">Action order</strong><span class="case-task" data-zh="折叠外套">Fold a jacket</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"></use></svg>
+          </button>
+          <button type="button" role="tab" id="case-materials" aria-controls="materials" aria-selected="false" tabindex="-1">
+            <span class="case-thumb"><img alt="" loading="lazy" width="64" height="42" src="media/cloth-96.webp"></span>
+            <span class="case-label"><strong class="case-skill" data-zh="材质形变">Shape change</strong><span class="case-task" data-zh="胶带与布料">Tape and cloth</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-ChevronDown"></use></svg>
+          </button>
+        </div>
+        <div class="case-deck">
+        <article class="sample-row" id="lemon" role="tabpanel" aria-labelledby="case-lemon" tabindex="0">
+          <header>
+            <h3 id="lemon-title" data-zh="监督微调">Supervised Fine-Tuning</h3>
+            <p class="prompt" data-zh="把盘子里的柠檬移到碗里。">Move the lemon from the plate into the bowl.</p>
+            <p class="explanation"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-zh="观察夹爪提起柠檬时白色盘子的位置。">Does the plate stay still as the gripper lifts the lemon?</span></p>
+            <div class="tools"><button type="button" class="view-fig" data-figure="9" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="微调对比图">Fine-tuning examples</span></button></div>
+          </header>
+          <div class="stage-space">
+            <div class="player" data-example="lemon">
+              <div class="pair">
+                <figure>
+                  <strong class="pair-title" data-zh="预训练模型">Pretrained</strong>
+                  <div class="source"><video muted playsinline preload="none" src="media/lemon-before.mp4" poster="media/lemon-before.webp" aria-label="Pretrained" data-label="预训练模型"></video><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · Pretrained" data-label="放大对比 · 预训练模型"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="盘子随柠檬一起移动。">The plate moves with the lemon.</figcaption>
+                </figure>
+                <figure>
+                  <strong class="pair-title" data-zh="监督微调后">After fine-tuning</strong>
+                  <div class="source"><video muted playsinline preload="none" src="media/lemon-after.mp4" poster="media/lemon-after.webp" aria-label="After fine-tuning" data-label="监督微调后"></video><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · After fine-tuning" data-label="放大对比 · 监督微调后"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="盘子留在桌上。">The plate stays on the table.</figcaption>
+                </figure>
+              </div>
+              <div class="trackbar"><button class="toggle" aria-label="Play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></button><input type="range" aria-label="Seek through both videos" data-label="调整对比视频进度" min="0" max="8" step="0.01" value="0"><output></output><button class="expand" type="button" aria-label="Expand comparison" data-label="放大对比" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg><span class="full-action" data-zh="放大对比">Expand comparison</span><span class="short-action" data-zh="放大">Expand</span></button></div>
+            </div>
+          </div>
+        </article>
+        <article class="sample-row" id="package" role="tabpanel" aria-labelledby="case-package" tabindex="0" hidden>
+          <header>
+            <h3 id="package-title" data-zh="强化学习">Reinforcement Learning</h3>
+            <p class="prompt" data-zh="朝白色篮子的方向提起黄蓝色包装袋。">Lift the yellow-and-blue package toward the white basket.</p>
+            <p class="explanation"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-zh="观察夹爪先伸向粉色还是黄蓝色包装袋。">Which package does the gripper reach for first?</span></p>
+            <div class="tools"><button type="button" class="view-fig" data-figure="10" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="更多强化学习示例">More RL examples</span></button></div>
+          </header>
+          <div class="stage-space">
+            <div class="player" data-example="package">
+              <div class="pair">
+                <figure>
+                  <strong class="pair-title" data-zh="强化学习前">Before RL</strong>
+                  <div class="source"><video muted playsinline preload="none" src="media/package-before.mp4" poster="media/package-before.webp" aria-label="Before RL" data-label="强化学习前"></video><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · Before RL" data-label="放大对比 · 强化学习前"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="夹爪拿起粉色包装袋。">The gripper takes the pink package.</figcaption>
+                </figure>
+                <figure>
+                  <strong class="pair-title" data-zh="强化学习后">After RL</strong>
+                  <div class="source"><video muted playsinline preload="none" src="media/package-after.mp4" poster="media/package-after.webp" aria-label="After RL" data-label="强化学习后"></video><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · After RL" data-label="放大对比 · 强化学习后"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="夹爪提起黄蓝色包装袋。">The gripper lifts the yellow-and-blue package.</figcaption>
+                </figure>
+              </div>
+              <div class="trackbar"><button class="toggle" aria-label="Play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></button><input type="range" aria-label="Seek through both videos" data-label="调整对比视频进度" min="0" max="8" step="0.01" value="0"><output></output><button class="expand" type="button" aria-label="Expand comparison" data-label="放大对比" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg><span class="full-action" data-zh="放大对比">Expand comparison</span><span class="short-action" data-zh="放大">Expand</span></button></div>
+            </div>
+          </div>
+        </article>
+        <article class="sample-row" id="muffin" role="tabpanel" aria-labelledby="case-muffin" tabindex="0" hidden>
+          <header>
+            <h3 id="muffin-title" data-zh="感知引导思考（PGT）">Perception‑Guided Thinking (PGT)</h3>
+            <p class="prompt" data-zh="把柠檬松饼放进粉色托盘。">Put the lemon muffin in the pink tray.</p>
+            <p class="explanation"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-zh="首帧与指令相同，观察夹爪选中的是柠檬松饼还是牛角包。">With the same first frame and prompt, which pastry does the gripper pick?</span></p>
+            <div class="tools"><button type="button" class="view-fig" data-figure="7" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="更多案例">More examples</span></button></div>
+          </header>
+          <div class="stage-space">
+            <div class="player" data-example="muffin">
+              <div class="pair">
+                <figure>
+                  <strong class="pair-title" data-zh="无 PGT">Without PGT</strong>
+                  <div class="source"><img loading="lazy" width="544" height="304" src="media/muffin-direct-0.webp" alt="Without PGT" data-alt="无 PGT"><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · Without PGT" data-label="放大对比 · 无 PGT"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="夹爪选中牛角包。">The gripper picks the croissant.</figcaption>
+                </figure>
+                <figure>
+                  <strong class="pair-title" data-zh="使用 PGT">With PGT</strong>
+                  <div class="source"><img loading="lazy" width="544" height="304" src="media/muffin-pgt-0.webp" alt="With PGT" data-alt="使用 PGT"><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · With PGT" data-label="放大对比 · 使用 PGT"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="夹爪选中柠檬松饼。">The gripper picks the lemon muffin.</figcaption>
+                </figure>
+              </div>
+              <div class="trackbar"><button class="toggle" aria-label="Play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></button><div class="frame-ticks" role="group" aria-label="Keyframes" data-label="关键帧"></div><output></output><button class="expand" type="button" aria-label="Expand comparison" data-label="放大对比" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg><span class="full-action" data-zh="放大对比">Expand comparison</span><span class="short-action" data-zh="放大">Expand</span></button></div>
+            </div>
+          </div>
+          <div class="pgt-metrics">
+            <div><strong data-zh="合成分布外场景">Synthetic OOD scenes</strong><span data-zh="无 PGT → 使用 PGT">Without PGT → With PGT</span></div>
+            <div><span data-zh="目标选择准确率">Target selection</span><strong>54.00% <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg> <b>74.67%</b></strong></div>
+            <div><span data-zh="任务完成率">Task completion</span><strong>39.33% <svg class="icon" aria-hidden="true"><use href="#i-ArrowRight"></use></svg> <b>49.33%</b></strong></div>
+          </div>
+        </article>
+        <article class="sample-row" id="jacket" role="tabpanel" aria-labelledby="case-jacket" tabindex="0" hidden>
+          <header>
+            <h3 id="jacket-title" data-zh="指令遵循">Instruction Following</h3>
+            <p class="prompt" data-zh="折叠绿色外套。">Fold the green jacket.</p>
+            <p class="explanation"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-zh="结构化指令指定折叠顺序。观察机器人是否先折左袖，再折右袖。">The structured prompt asks the robot to fold the left sleeve first, then the right.</span></p>
+            <div class="tools"><button type="button" class="view-fig" data-figure="6" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="指令对比">Prompt comparison</span></button></div>
+          </header>
+          <div class="stage-space">
+            <div class="player" data-example="jacket">
+              <div class="pair">
+                <figure>
+                  <strong class="pair-title" data-zh="短指令">Short prompt</strong>
+                  <div class="source"><div class="jacket-window"><img loading="lazy" src="media/figure-6.webp" alt="Short prompt" data-alt="短指令"></div><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · Short prompt" data-label="放大对比 · 短指令"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="外套保持展开。">The jacket stays open.</figcaption>
+                </figure>
+                <figure>
+                  <strong class="pair-title" data-zh="结构化指令">Structured prompt</strong>
+                  <div class="source"><div class="jacket-window"><img loading="lazy" src="media/figure-6.webp" alt="Structured prompt" data-alt="结构化指令"></div><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · Structured prompt" data-label="放大对比 · 结构化指令"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="两侧袖子向内折叠。">Both sleeves fold inward.</figcaption>
+                </figure>
+              </div>
+              <div class="trackbar"><button class="toggle" aria-label="Play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></button><div class="frame-ticks" role="group" aria-label="Keyframes" data-label="关键帧"></div><output></output><button class="expand" type="button" aria-label="Expand comparison" data-label="放大对比" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg><span class="full-action" data-zh="放大对比">Expand comparison</span><span class="short-action" data-zh="放大">Expand</span></button></div>
+            </div>
+          </div>
+        </article>
+        <article class="sample-row" id="materials" role="tabpanel" aria-labelledby="case-materials" tabindex="0" hidden>
+          <header>
+            <h3 id="materials-title" data-zh="物理一致性">Physical Consistency</h3>
+            <p class="prompt" data-zh="分别抓取并放下胶带卷和布料。">Grasp and release a roll of tape and a piece of cloth.</p>
+            <p class="explanation"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-zh="夹爪松开后，观察胶带卷的轮廓和布料的褶皱。">Compare the outline of the tape roll with the folds in the cloth after release.</span></p>
+            <div class="tools"><button type="button" class="view-fig" data-figure="11" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-ZoomIn"></use></svg><span data-zh="转移过程">Transfer sequence</span></button></div>
+          </header>
+          <div class="stage-space">
+            <div class="player" data-example="materials">
+              <div class="pair">
+                <figure>
+                  <strong class="pair-title" data-zh="刚性物体">Rigid object</strong>
+                  <div class="source"><img loading="lazy" width="544" height="304" src="media/tape-cam.webp" alt="Rigid object" data-alt="刚性物体"><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · Rigid object" data-label="放大对比 · 刚性物体"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="胶带卷保持原形。">The tape roll keeps its shape.</figcaption>
+                </figure>
+                <figure>
+                  <strong class="pair-title" data-zh="柔性物体">Deformable object</strong>
+                  <div class="source"><img loading="lazy" width="544" height="304" src="media/cloth-cam.webp" alt="Deformable object" data-alt="柔性物体"><button type="button" tabindex="-1" class="open-pair" aria-haspopup="dialog" aria-label="Expand comparison · Deformable object" data-label="放大对比 · 柔性物体"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg></button></div>
+                  <figcaption data-zh="布料弯折，放下后仍有褶皱。">The cloth bends and stays folded.</figcaption>
+                </figure>
+              </div>
+              <div class="trackbar"><button class="toggle" aria-label="Play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-Play"></use></svg></button><div class="frame-ticks" role="group" aria-label="Keyframes" data-label="关键帧"></div><output></output><button class="expand" type="button" aria-label="Expand comparison" data-label="放大对比" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-Maximize"></use></svg><span class="full-action" data-zh="放大对比">Expand comparison</span><span class="short-action" data-zh="放大">Expand</span></button></div>
+            </div>
+          </div>
+        </article>
+        </div>
+        <article class="transfer">
+          <div>
+            <h3 data-zh="迁移至机器人控制">Transfer to Robot Control</h3>
+            <p data-zh="在 RoboDojo 的 42 项闭环任务上，视频预训练后再学习动作的策略在五类任务中的四类取得了更高的成功率。">Across 42 closed-loop RoboDojo tasks, video pretraining improved success in four of five categories compared with joint training.</p>
+          </div>
+          <div class="outcomes">
+            <strong data-zh="五类任务平均成功率">Mean success rate across five task categories</strong>
+            <div><span data-zh="视频预训练">Video-first</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><b>24.89%</b></div>
+            <div><span data-zh="联合训练">Joint</span><span class="bar" aria-hidden="true"><i style="width:70.99%"></i></span><b>17.67%</b></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section" id="benchmarks" aria-labelledby="scores-title">
+      <div class="benchmark-heading">
+        <h2 id="scores-title" data-zh="基准评测">Benchmarks</h2>
+        <div class="snapshot"><span>Pelican-Unify 2.0 Base · 8B</span><time datetime="2026-12-16" data-zh="2026 年 12 月 16 日">Dec 16, 2026</time></div>
+      </div>
+      <div class="benchmark-overview">
+        <figure class="profile" aria-labelledby="profile-caption">
+          <div class="radar" id="score-radar"></div>
+          <figcaption id="profile-caption">
+            <div class="scale-options" role="group" aria-label="Radar scale" data-label="雷达图刻度">
+              <button type="button" data-scale="zoom" aria-pressed="true" data-zh="放大高分段">Zoomed</button>
+              <button type="button" data-scale="linear" aria-pressed="false" data-zh="线性">Linear</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="score-summary">
+          <div class="comparison-heading">
+            <h3 id="overall-title" data-zh="总分对比">Overall scores</h3>
+            <span data-zh="选择模型查看分差">Select a model to see the gap</span>
+          </div>
+          <table id="score-comparison" aria-labelledby="overall-title"></table>
+          <p class="source-key" data-zh="RBench 采用 Qwen 官方评测，其余三项为自测。外圈为各榜最高分，缺测项连至原点。">RBench uses official Qwen scores. The other three Pelican scores are self-evaluated. The outer ring marks each benchmark’s best score. Missing scores sit at the center.</p>
+        </div>
+      </div>
+      <div id="rankings" class="leaderboards">
+        <div class="ranking-nav">
+          <h3 data-zh="模型排名">Rankings</h3>
+          <div class="board-tabs" role="tablist" aria-label="Benchmark rankings" data-label="各项基准排名">
+            <button type="button" role="tab" id="rbench" aria-selected="true" aria-controls="ranking-panel">RBench</button>
+            <button type="button" role="tab" id="ezs" aria-selected="false" tabindex="-1" aria-controls="ranking-panel">EZS-Bench</button>
+            <button type="button" role="tab" id="worldphy" aria-selected="false" tabindex="-1" aria-controls="ranking-panel">WorldPhy</button>
+            <button type="button" role="tab" id="pai" aria-selected="false" tabindex="-1" aria-controls="ranking-panel">PAI-Bench-G</button>
+          </div>
+        </div>
+        <div role="tabpanel" id="ranking-panel" aria-labelledby="rbench" tabindex="0">
+          <div class="ranking-context">
+            <p id="score-scope" aria-live="polite"></p>
+            <div id="ranking-sources"></div>
+          </div>
+          <div id="standings"></div>
+          <p class="note" id="ranking-note"></p>
+        </div>
+      </div>
+    </section>
+    <section class="section tinted" id="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 id="resources-title" data-zh="项目资源">Resources</h2>
+          <div class="tools">
+            <a href="https://github.com/Open-X-Humanoid/pelican-unify-2.0-base" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-Github"></use></svg>GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>
+      <a class="brand" href="#overview"><img width="42" height="42" src="assets/x-humanoid.png" alt="X-Humanoid">Pelican-Unify 2.0 Base</a>
+      <p data-zh="北京人形机器人创新中心 · X-Humanoid">Beijing Innovation Center of Humanoid Robotics · X-Humanoid</p>
+    </div>
+    <a href="#overview" class="back-top" aria-label="Back to top" data-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#i-ArrowUp"></use></svg></a>
+  </footer>
+  <dialog class="concept-dialog" aria-labelledby="scene-title">
+    <div class="dialog-top">
+      <h3 id="scene-title" data-zh="手冲咖啡 · 天工 3.0 仿真">Pour-over Coffee · TienKung 3.0 Simulation</h3>
+      <button type="button" class="close" aria-label="Close" data-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-X"></use></svg></button>
+    </div>
+    <button class="coffee-zoom" type="button" aria-label="Pause simulation">
+      <video data-coffee muted playsinline loop preload="none" poster="assets/coffee-start.webp?v=2eec0de957" src="media/coffee-sequence.mp4?v=317d484bfb" width="880" height="670" aria-hidden="true"></video>
+      <span class="coffee-focus" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-Focus"></use></svg><span data-tool></span></span>
+    </button>
+    <div class="coffee-timeline">
+      <input type="range" min="0" max="22" step="0.04" value="0" aria-label="Seek through the coffee simulation" data-label="调整手冲视频进度">
+      <span aria-hidden="true">0:00 / 0:22</span>
+    </div>
+    <div class="modal-steps">
+      <div data-coffee-controls></div>
+      <p aria-live="off"></p>
+    </div>
+  </dialog>
+  <dialog class="lightbox" aria-labelledby="figure-title">
+    <div class="dialog-top"><h3 id="figure-title"></h3><button class="close" aria-label="Close" data-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-X"></use></svg></button></div>
+    <div class="zoom-scroll"><img alt="" tabindex="0" role="button" aria-label="Zoom in or out" data-label="放大或缩小"></div>
+  </dialog>
+  <dialog class="movie" aria-labelledby="movie-title">
+    <div class="dialog-top"><h3 id="movie-title" data-zh="把盘子里的柠檬移到碗里。">Move the lemon from the plate into the bowl.</h3><button class="close" aria-label="Close" data-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-X"></use></svg></button></div>
+  </dialog>
+  <dialog class="comparison" aria-labelledby="comparison-title">
+    <div class="dialog-top"><h3 id="comparison-title"></h3><button class="close" aria-label="Close" data-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-X"></use></svg></button></div>
+    <p class="comparison-prompt"></p>
+    <p class="comparison-focus"></p>
+  </dialog>
+</body>
+</html>
