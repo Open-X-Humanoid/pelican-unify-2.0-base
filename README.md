@@ -4,6 +4,10 @@
 
 Use the 2B or 8B model to generate a video from a first frame and an instruction using [`inference.py`](inference.py). Both models accept plain text or a structured prompt.
 
+## Updates
+
+We plan to release updated model weights for Pelican-Unify 2.0 Base soon.
+
 ## Choose a model
 
 | Model | Input | Matched encoder | Default video | UniPC steps / CFG / shift |
