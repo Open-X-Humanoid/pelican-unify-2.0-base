@@ -13,6 +13,8 @@ Use the 2B or 8B model to generate a video from a first frame and an instruction
 
 The 2B preset center-crops the first frame to fit the output. The 8B preset resizes it, rounding dimensions to multiples of 16.
 
+Both 8B variants use `--model 8b`. The default weights are **8B SFT** (`8b`). For **8B Base** (`8b_base`), specify the matching DiT and VLM paths as shown below.
+
 ## Installation
 
 Use Linux, Python 3.10+ and a BF16-capable NVIDIA GPU. Install the CUDA builds of PyTorch and torchvision matching [requirements.txt](requirements.txt) (pass the PyTorch `--extra-index-url` for your CUDA version, e.g. `https://download.pytorch.org/whl/cu128`, so `pip` does not replace your CUDA build with a default wheel).
@@ -36,10 +38,12 @@ Weights are loaded locally and are not included in this repository. Download the
 weights/
 ├── dit/
 │   ├── 2b/          # 2B joint transformer, projection and view adapter (.safetensors)
-│   └── 8b/          # 8B joint transformer, projection and view adapter (.safetensors)
+│   ├── 8b/          # 8B SFT
+│   └── 8b_base/     # 8B Base
 ├── vlm/
 │   ├── 2b/          # Matched fine-tuned Qwen3.5-2B encoder, tokenizer and processor
-│   └── 8b/          # Matched fine-tuned Qwen3-VL-8B encoder, tokenizer and processor
+│   ├── 8b/          # Matched Qwen3-VL-8B encoder for 8B SFT
+│   └── 8b_base/     # Matched Qwen3-VL-8B encoder for 8B Base
 └── Wan2.2_VAE.pth   # Shared 48-channel video codec (from Wan-AI/Wan2.2-TI2V-5B)
 ```
 
@@ -60,12 +64,24 @@ python inference.py --model 2b --image first.png \
   --output outputs/2b-i2v.mp4 --attention sdpa
 ```
 
-### 8B · Image to video
+### 8B SFT · Image to video
 
 ```bash
 python inference.py --model 8b --image first.png \
   --prompt "Pick up the cube and place it in the tray." \
   --output outputs/8b-i2v.mp4 --attention sdpa
+```
+
+### 8B Base · Image to video
+
+`8b_base` is a weights directory, not a separate `--model` option.
+
+```bash
+python inference.py --model 8b --image first.png \
+  --dit weights/dit/8b_base --vlm weights/vlm/8b_base \
+  --vae weights/Wan2.2_VAE.pth \
+  --prompt "Pick up the cube and place it in the tray." \
+  --output outputs/8b-base-i2v.mp4 --attention sdpa
 ```
 
 ### Prompts and sampling
