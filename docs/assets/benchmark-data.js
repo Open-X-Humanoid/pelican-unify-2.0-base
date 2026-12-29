@@ -40,9 +40,9 @@ window.benchmarkRows = {
     ["CogVideoX1.5-5B", 6.555555555555555, 15.67, 10.89, 22.78, 14.67, 8.89, 8.33, 28.67]
   ],
   pai: [
-    ["Pelican-Unify 2.0 Base", 85.04, 91.98, 78.1],
     ["Cosmos3-Super", 83.9, 89.5, 78.2],
     ["Cosmos3-Nano", 83.7, 89.4, 78.1],
+    ["Pelican-Unify 2.0 Base", 82.89], // Single 8B model. Only the overall score was reported.
     ["Veo-3", 82.1, 86.7, 77.6],
     ["Cosmos3-Edge", 81.1, 84.2, 78.1],
     ["Cosmos-Predict2.5-14B", 81.0, 83.8, 78.1],

@@ -1,6 +1,6 @@
 'use strict';
 
-// The chart and the four rankings share one source and the same model ordering.
+// PAI-Bench-G has its own comparison and is excluded from the three highlights.
 function initBenchmarks(t) {
   const project = 'Pelican-Unify 2.0 Base';
   const qwen = window.rbench.map(row => [row.model, row.avg]);
@@ -24,9 +24,11 @@ function initBenchmarks(t) {
     {
       id: 'pai', name: 'PAI-Bench-G', rows: window.benchmarkRows.pai,
       scope: ['Image to video · Six domains', '图生视频 · 六个领域'],
+      note: ['We report the overall score of a single 8B model. Ranks reflect only the models listed here.', '本项报告 8B 单模型的自测总分，排名仅限表中所列模型。'],
       sources: []
     }
   ];
+  const highlights = boards.filter(b => b.id !== 'pai');
   const get = id => document.getElementById(id);
   const root = get('benchmarks');
   const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
@@ -65,17 +67,17 @@ function initBenchmarks(t) {
   const models = [
     {name:project, color:'#165ae9', marker:'dot'},
     {name:'Wan2.2 A14B', color:'#008e87', marker:'square',
-      ids:{rbench:'Wan2.2_A14B', ezs:'Wan2.2-A14B', worldphy:'Wan2.2-I2V-A14B', pai:'Wan2.2-I2V-A14B'}},
+      ids:{rbench:'Wan2.2_A14B', ezs:'Wan2.2-A14B', worldphy:'Wan2.2-I2V-A14B'}},
     {name:'Wan2.2 5B', color:'#8450dc', marker:'diamond',
-      ids:{rbench:'Wan2.2_5B', worldphy:'Wan2.2-TI2V-5B', pai:'Wan2.2-TI2V-5B'}},
-    {name:'Veo 3', color:'#e4771c', marker:'triangle', ids:{pai:'Veo-3'}},
+      ids:{rbench:'Wan2.2_5B', worldphy:'Wan2.2-TI2V-5B'}},
+    {name:'Veo 3', color:'#e4771c', marker:'triangle'},
     {name:'ReactWorld', color:'#df476c', marker:'square'},
     {name:'UnifoLM-WMA-0', color:'#1479b5', marker:'diamond'},
     {name:'CogVideoX1.5 5B', color:'#ac7809', marker:'dot',
-      ids:{worldphy:'CogVideoX1.5-5B',pai:'CogVideoX1.5-5B-I2V'}}
+      ids:{worldphy:'CogVideoX1.5-5B'}}
   ];
   models.forEach(model => {
-    model.entries = boards.map(b => b.rows.find(row => row[0] === (model.ids?.[b.id] || model.name)));
+    model.entries = highlights.map(b => b.rows.find(row => row[0] === (model.ids?.[b.id] || model.name)));
   });
   const summary = get('score-comparison');
   const overview = root.querySelector('.benchmark-overview');
@@ -137,7 +139,7 @@ function initBenchmarks(t) {
     const label = element('th','',t('Model','模型'));
     label.scope = 'col';
     labels.append(label);
-    for (const b of boards) {
+    for (const b of highlights) {
       const th = element('th');
       th.scope = 'col';
       const a = element('a');
@@ -145,8 +147,8 @@ function initBenchmarks(t) {
       a.dataset.board = b.id;
       a.title = b.name + t(' rankings',' 排名');
       a.setAttribute('aria-label',a.title);
-      const short = {ezs:'EZS',pai:'PAI-G'}[b.id];
-      a.append(element('span','long-label',b.name),element('span','short-label',short || b.name));
+      const short = b.id === 'ezs' ? 'EZS' : b.name;
+      a.append(element('span','long-label',b.name),element('span','short-label',short));
       th.append(a);
       labels.append(th);
     }
@@ -170,8 +172,8 @@ function initBenchmarks(t) {
       model.entries.forEach((entry, j) => {
         const cell = row.insertCell();
         if (entry) {
-          cell.textContent = score(boards[j],entry[1]);
-          cell.title = entry[0] + ' · ' + boards[j].name;
+          cell.textContent = score(highlights[j],entry[1]);
+          cell.title = entry[0] + ' · ' + highlights[j].name;
         } else {
           cell.className = 'missing';
           cell.textContent = '—';
@@ -296,7 +298,7 @@ function initBenchmarks(t) {
     const unit = board.id === 'worldphy' ? t(' pp',' 个百分点') : '';
     return (gap < 0 ? '−' : '+') + Math.abs(gap).toFixed(board.id === 'rbench' ? 3 : 2) + unit;
   }
-  const axes = [[0,-1],[1,0],[0,1],[-1,0]];
+  const axes = [[0,-1],[Math.sqrt(3)/2,.5],[-Math.sqrt(3)/2,.5]];
   const point = (i,d) => axes[i].map(n => n*d);
   const coordinates = points => points.map(p => p.join(',')).join(' ');
 
@@ -305,7 +307,7 @@ function initBenchmarks(t) {
   function profile(model,ticks) {
     return model.entries.map((entry,j) => {
       if (!entry) return [0,0];
-      const ratio = entry[1] / boards[j].rows[0][1];
+      const ratio = entry[1] / highlights[j].rows[0][1];
       const k = ticks.findIndex((v,i) => i > 0 && v >= ratio);
       const within = (ratio-ticks[k-1]) / (ticks[k]-ticks[k-1]);
       return point(j,(k-1 + within) / (ticks.length-1));
@@ -326,14 +328,14 @@ function initBenchmarks(t) {
     }
     // Small radial ticks trace the outer circle, independent of the data.
     for (let a=0; a<360; a+=5) {
-      if (a % 90 === 0) continue;
+      if (a % 120 === 0) continue;
       grid.append(svg('line',{class:'rim-tick',transform:'rotate('+a+')',
         x1:0, y1:-radius-4, x2:0, y2:-radius-(a%15 === 0 ? 10 : 7)}));
     }
-    for (const [i,b] of boards.entries()) {
+    for (const [i,b] of highlights.entries()) {
       const [x,y] = point(i,radius);
       grid.append(svg('line',{x1:0,y1:0,x2:x,y2:y,class:'radar-spoke'}));
-      const [lx,ly] = point(i,radius+(x?21:small?46:42));
+      const [lx,ly] = point(i,radius+(x?20:small?46:42));
       const label = svg('text',{
         'text-anchor':x<0?'end':x>0?'start':'middle',
         class:'axis-name',x:lx,y:ly-(small?6:5)
@@ -387,24 +389,15 @@ function initBenchmarks(t) {
       const dist = Math.hypot(x,y);
       const size = !i ? 8.6 : Math.min(5.6, Math.max(2.9,dist-6));
       const dot = marker(model,x,y,size);
-      dot.setAttribute('data-board',boards[j].id);
+      dot.setAttribute('data-board',highlights[j].id);
       dots.append(dot);
       if (!i) return;
       const position = dist/radius;
-      const horizontal = axes[j][0] !== 0;
-      let placement = position < .52 ? .65 : .36;
-      if (horizontal) placement = position < .6 ? .70 : .43;
-      else if (j === 2 && position < .48) placement = .58;
-      // Keep the contours legible when one side of a profile is missing.
-      let [tx,ty] = point(j,radius*placement);
-      if (horizontal && (!model.entries[0] || !model.entries[2])) {
-        ty = model.entries[0] ? 30 : -30;
-      } else if (!horizontal && (!model.entries[1] || !model.entries[3])) {
-        tx = (model.entries[1] ? -1 : 1) * (j === 2 ? 49 : 40);
-      }
-      detail.append(svg('text',{class:'selected-score',x:tx,y:ty-3},score(boards[j],entry[1])));
+      // Keep labels on their own spoke, away from the model marker.
+      const [tx,ty] = point(j,radius*(position < .58 ? .78 : .36));
+      detail.append(svg('text',{class:'selected-score',x:tx,y:ty-3},score(highlights[j],entry[1])));
       detail.append(svg('text',{class:j===2?'score-gap world-gap':'score-gap',x:tx,y:ty+(small?20:16)},
-        difference(boards[j],entry[1])));
+        difference(highlights[j],entry[1])));
     });
     layers.dots.append(dots);
     layers.labels.append(detail);

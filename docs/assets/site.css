@@ -59,8 +59,8 @@ h1 em{font-style:normal;color:var(--blue);background:linear-gradient(110deg,#1d4
 .secondary{background:#fff9;border-color:#c7d5eb;color:#152643;box-shadow:0 1px 3px #103a8010}
 .button:hover{transform:translateY(-2px);box-shadow:0 6px 17px #1755bf29}
 .secondary:hover{background:white;border-color:#839fcf}
-.stat-band{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #d9e4f3;border-radius:22px;background:#fff;position:relative;padding:26px 0;box-shadow:0 12px 40px #2449920d,0 2px 6px #3868c205}
-.stat{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(22px,3vw,48px);gap:2px;--tone:#1555ed}
+.stat-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #d9e4f3;border-radius:22px;background:#fff;position:relative;padding:26px 0;box-shadow:0 12px 40px #2449920d,0 2px 6px #3868c205}
+.stat{position:relative;display:flex;flex-direction:column;align-items:center;padding-inline:8px;gap:2px;--tone:#1555ed}
 .stat+.stat{border-left:1px solid #e0e8f4}
 .stat-label{color:#273957;font-size:clamp(15px,1.17vw,17px);font-weight:600;letter-spacing:-.028em;gap:9px}
 .stat-label>.icon:first-child{color:var(--tone);width:22px;height:22px}
@@ -153,15 +153,13 @@ html:has(dialog[open]){overflow:hidden}
   .button{font-size:13px;height:42px;padding-inline:16px}
   #overview{padding-bottom:18px}
   #overview:after{mask-image:radial-gradient(ellipse 90% 41% at 75% 51%,black 5%,transparent 95%)}
-  .stat-band{display:grid;grid-template-columns:1fr 1fr;padding:0}
-  .stat{padding:17px 0 17px 11%;gap:3px}
-  .stat:nth-child(3){border-left:none}
-  .stat:nth-child(n+3){border-top:1px solid var(--line)}
-  .stat-value{font-size:clamp(28px,6.6vw,33px)}
-  .stat-label{font-size:13px;gap:6px}
-  .stat-label>.icon:first-child{width:17px;height:17px}
+  .stat-band{padding:0}
+  .stat{padding:16px 2px;gap:3px}
+  .stat-value{font-size:clamp(20px,5.9vw,31px)}
+  .stat-label{font-size:clamp(11px,3vw,14px);gap:4px}
+  .stat-label>.icon:first-child{display:none}
   .stat-caption{font-size:clamp(10px,2.6vw,12px)}
-  .rank{font-size:11px;padding:3px 6px;margin-left:8px}
+  .rank{font-size:10px;padding:2px 4px;margin-left:4px}
   .section{padding:52px 0;scroll-margin-top:-38px}
 
   h2{font-size:clamp(30px,7.7vw,39px)}
@@ -183,8 +181,7 @@ html:has(dialog[open]){overflow:hidden}
   .button{font-size:12px;height:40px;padding-inline:11px;gap:5px}
   .button .icon{width:15px}
   .utilities{gap:9px}
-  .stat{padding-left:8%}
-  .stat-label{font-size:12px}
+  .stat-label{font-size:11px}
   .stat-caption{font-size:9.6px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -278,7 +275,6 @@ html:has(dialog[open]){overflow:hidden}
 .stat{justify-content:center;min-width:0;text-align:left;font-variant-numeric:tabular-nums}
 .stat:nth-child(2){--tone:#7650dd}
 .stat:nth-child(3){--tone:#009b97}
-.stat:nth-child(4){--tone:#e87426}
 /* The score links to the rankings. The information button is independent. */
 .stat-link::after{content:"";position:absolute;inset:0}
 .stat-link:hover,.stat-link:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
@@ -287,7 +283,7 @@ html:has(dialog[open]){overflow:hidden}
 .metric-trigger .icon{width:17px;height:17px}
 .metric-trigger[aria-expanded=true],.metric-trigger:focus-visible{color:var(--blue);background-color:var(--light)}
 .metric-trigger:focus-visible{outline-offset:-4px}
-/* Compact label below the full score panel on both one- and two-row layouts. */
+/* Keep each source tooltip below the score panel. */
 .stat-info{
   position:fixed;z-index:5;width:max-content;white-space:nowrap;padding:6px 13px;
   border:1px solid #cfddf3;border-radius:10px;background:white;
@@ -313,15 +309,7 @@ html:has(dialog[open]){overflow:hidden}
  .stat-band .stat{gap:3px}
 }
 @media(max-width:400px){
- .stat-band .stat{padding-inline:9% 0}
- .stat-label{font-size:12px}
- .stat-label>.icon:first-child{width:16px;height:16px}
- .stat-caption{font-size:clamp(9.6px,2.68vw,11px)}
-}
-@media(max-width:356px){
- .stat-band .stat{padding-left:7.5%}
- .stat-value{font-size:25px}
- .rank{margin-left:5px;padding-inline:5px}
- .stat-label{font-size:11px;gap:4px}
- .stat-caption{font-size:9.35px}
+ .stat-caption{font-size:clamp(9px,2.6vw,10px)}
+ .stat-label{gap:2px}
+ .rank{padding:2px 3px;font-size:9px}
 }
