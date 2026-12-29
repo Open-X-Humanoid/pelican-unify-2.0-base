@@ -11,11 +11,11 @@
   <link rel="icon" href="assets/x-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/x-humanoid.png">
   <link rel="preload" href="assets/coffee-start.webp?v=2eec0de957" as="image">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=8289">
   <link rel="stylesheet" href="assets/benchmarks.css">
   <script defer src="assets/rbench.js"></script>
-  <script defer src="assets/benchmark-data.js"></script>
-  <script defer src="assets/benchmarks.js"></script>
+  <script defer src="assets/benchmark-data.js?v=8289"></script>
+  <script defer src="assets/benchmarks.js?v=8289"></script>
   <link rel="stylesheet" href="assets/report.css">
   <script defer src="assets/report.js"></script>
   <script defer src="assets/site.js"></script>
@@ -119,17 +119,6 @@
           </span>
           <span class="stat-value">83.89<span class="percent">%</span> <span class="rank" role="img" aria-label="First in the team’s comparison" data-label="项目自测对照第一名" aria-describedby="score-worldphy">#1</span></span>
           <span class="stat-caption" data-zh="严格通过率">Strict pass rate</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">
-            <svg class="icon" aria-hidden="true"><use href="#i-Box"></use></svg><a class="stat-link" href="#pai" data-board="pai" aria-label="PAI-Bench-G rankings" data-label="PAI-Bench-G 排名">PAI-Bench-G</a>
-            <span class="metric-help">
-              <button type="button" class="metric-trigger" aria-label="PAI-Bench-G evaluation source" data-label="PAI-Bench-G 评测来源" aria-expanded="false" aria-controls="score-pai" aria-describedby="score-pai"><svg class="icon info" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.2"/></svg></button>
-              <span role="tooltip" class="stat-info" id="score-pai" hidden data-zh="自测">Self-evaluation</span>
-            </span>
-          </span>
-          <span class="stat-value">85.04 <span class="rank" role="img" aria-label="First in the team’s comparison" data-label="项目自测对照第一名" aria-describedby="score-pai">#1</span></span>
-          <span class="stat-caption" data-zh="I2V 得分">I2V score</span>
         </div>
       </div>
     </section>
@@ -461,11 +450,11 @@
         </figure>
         <div class="score-summary">
           <div class="comparison-heading">
-            <h3 id="overall-title" data-zh="总分对比">Overall scores</h3>
+            <h3 id="overall-title" data-zh="三项基准对比">Overall scores</h3>
             <span data-zh="选择模型查看分差">Select a model to see the gap</span>
           </div>
           <table id="score-comparison" aria-labelledby="overall-title"></table>
-          <p class="source-key" data-zh="RBench 采用 Qwen 官方评测，其余三项为自测。外圈为各榜最高分，缺测项连至原点。">RBench uses official Qwen scores. The other three Pelican scores are self-evaluated. The outer ring marks each benchmark’s best score. Missing scores sit at the center.</p>
+          <p class="source-key" data-zh="RBench 采用 Qwen 官方成绩，EZS-Bench 和 WorldPhy 为自测。外圈表示各项对比中的最高分，缺测项连至原点。">RBench uses official Qwen scores. We evaluated our model on EZS-Bench and WorldPhy. The outer ring marks the highest score in each comparison. Missing scores sit at the center.</p>
         </div>
       </div>
       <div id="rankings" class="leaderboards">
